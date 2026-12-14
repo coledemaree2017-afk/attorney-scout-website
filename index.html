@@ -116,7 +116,16 @@
 
   /* pricing */
   .pricing{background:var(--navy-deep);background-image:radial-gradient(800px 400px at 50% 0%,rgba(46,107,255,.18),transparent 68%)}
-  .pricing .wrap{max-width:800px}
+  .pricing .wrap{max-width:1040px}
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+  .plans .card{display:flex;flex-direction:column}
+  .plans .card ul.feat{flex:1}
+  .plan-name{text-align:center;font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
+  .plan-for{text-align:center;color:var(--muted);font-size:14.5px;line-height:1.5;margin:0 0 22px}
+  .price b.custom{font-size:clamp(38px,5.5vw,50px)}
+  .btn.ghost{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+  .btn.ghost:hover{background:var(--blue);color:#fff}
+  @media (max-width:860px){.plans{grid-template-columns:1fr}}
   .pricing .h2,.pricing .lede{text-align:center;color:#fff;max-width:none;margin-left:auto;margin-right:auto}
   .pricing .lede{color:rgba(255,255,255,.66);margin-bottom:clamp(34px,5vw,50px)}
   .card{background:#fff;border-radius:18px;padding:clamp(30px,5vw,44px);box-shadow:0 34px 80px rgba(0,0,0,.4)}
@@ -332,23 +341,44 @@
 <section class="sec pricing" id="pricing">
   <div class="wrap">
     <h2 class="h2">Simple Pricing</h2>
-    <p class="lede">One plan. Everything included.</p>
-    <div class="card">
-      <div class="price"><b>$99</b><span>per month</span></div>
-      <p class="trial">Two week free trial. No contracts.</p>
-      <div class="rule"></div>
-      <div class="inc">Everything included</div>
-      <ul class="feat">
-        <li><i></i><span>Daily graded prospect lists delivered every morning</span></li>
-        <li><i></i><span>100 to 150 new prospects per week</span></li>
-        <li><i></i><span>Unlimited markets and practice areas</span></li>
-        <li><i></i><span>Google Sheets delivery</span></li>
-        <li><i></i><span>Marketing signal detection — Google Ads, chat widgets, directory profiles</span></li>
-        <li><i></i><span>Two week free trial</span></li>
-        <li><i></i><span>No contracts, cancel anytime</span></li>
-      </ul>
-      <a class="btn block" href="https://buy.stripe.com/6oU00jfoS6lKb4W76r5kk00">Start Your Free Trial</a>
-      <p class="fine">First charge after 14 day free trial. Cancel anytime.</p>
+    <p class="lede">A monthly plan for individual reps. Project pricing for county and statewide coverage.</p>
+    <div class="plans">
+      <div class="card">
+        <div class="plan-name">Standard</div>
+        <p class="plan-for">For reps prospecting cities and metro areas</p>
+        <div class="price"><b>$99</b><span>per month</span></div>
+        <p class="trial">Two week free trial. No contracts.</p>
+        <div class="rule"></div>
+        <div class="inc">Included</div>
+        <ul class="feat">
+          <li><i></i><span>City and metro area searches</span></li>
+          <li><i></i><span>Daily graded prospect lists delivered every morning</span></li>
+          <li><i></i><span>100 to 150 new prospects per week</span></li>
+          <li><i></i><span>Any practice area</span></li>
+          <li><i></i><span>Google Sheets delivery</span></li>
+          <li><i></i><span>Marketing signal detection — Google Ads, chat widgets, directory profiles</span></li>
+          <li><i></i><span>No contracts, cancel anytime</span></li>
+        </ul>
+        <a class="btn block" href="https://buy.stripe.com/6oU00jfoS6lKb4W76r5kk00">Start Your Free Trial</a>
+        <p class="fine">First charge after 14 day free trial. Cancel anytime.</p>
+      </div>
+      <div class="card">
+        <div class="plan-name">County &amp; Statewide</div>
+        <p class="plan-for">For teams selling exclusive territories or running statewide campaigns</p>
+        <div class="price"><b class="custom">Per project</b></div>
+        <p class="trial">Billed monthly. Volume pricing available.</p>
+        <div class="rule"></div>
+        <div class="inc">Everything in Standard, plus</div>
+        <ul class="feat">
+          <li><i></i><span>County searches that cover every town in the county</span></li>
+          <li><i></i><span>Statewide searches across a state's major cities</span></li>
+          <li><i></i><span>One running sheet per county or state, sorted by grade</span></li>
+          <li><i></i><span>Firms outside the territory filtered out</span></li>
+          <li><i></i><span>Built for many projects a month across your team</span></li>
+        </ul>
+        <a class="btn block ghost" href="mailto:coledemaree@attorneyscout.io?subject=County%20%26%20Statewide%20pricing">Contact Sales</a>
+        <p class="fine">Tell us your territories and monthly volume and we'll send a quote.</p>
+      </div>
     </div>
     <div class="quote"><p>Most legal marketing reps prospect the same 20 attorneys all week. Attorney Scout delivers a fresh prioritized list every morning so your pipeline never runs dry.</p></div>
   </div>
