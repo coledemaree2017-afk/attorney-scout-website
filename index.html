@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Attorney Scout — Know Who to Call Before You Dial</title>
-<link rel="icon" type="image/svg+xml" href="attorney-scout-icon.svg">
-<meta name="description" content="Attorney Scout grades law firm prospects A through F based on marketing spend and online presence, delivered to your Google Sheet every morning.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%2210%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2215%22 fill=%22none%22 stroke=%22%230B1C3D%22 stroke-width=%223%22/%3E%3Cpath d=%22M24 2v7M24 39v7M2 24h7M39 24h7%22 stroke=%22%230B1C3D%22 stroke-width=%223%22/%3E%3Cpath d=%22M24 17v14M17 24h14%22 stroke=%22%231F6BFF%22 stroke-width=%223.5%22/%3E%3Ccircle cx=%2238.5%22 cy=%229.5%22 r=%224.5%22 fill=%22%231F6BFF%22/%3E%3C/svg%3E">
+<meta name="description" content="Attorney Scout grades law firm prospects A+ to C based on marketing signals and online presence, delivered to your Google Sheet.">
 <style>
   :root{
     --navy:#0A1628; --navy-deep:#060F1C; --blue:#2E6BFF; --blue-dark:#1B4FD6;
@@ -46,7 +46,7 @@
 
   /* hero */
   .hero{background:var(--navy-deep);background-image:radial-gradient(900px 420px at 78% -8%,rgba(46,107,255,.22),transparent 70%);border-bottom:1px solid rgba(255,255,255,.07)}
-  .hero .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:clamp(40px,6vw,72px);align-items:center;padding:clamp(56px,9vw,118px) 0 clamp(64px,8vw,104px)}
+  .hero .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:clamp(40px,6vw,72px);align-items:center;padding-top:clamp(56px,9vw,118px);padding-bottom:clamp(64px,8vw,104px)}
   .pill{display:inline-flex;align-items:center;gap:9px;padding:6px 13px 6px 10px;border:1px solid rgba(46,107,255,.4);background:rgba(46,107,255,.1);border-radius:999px;margin-bottom:26px}
   .pill span:first-child{width:7px;height:7px;border-radius:50%;background:var(--blue)}
   .pill span:last-child{color:#8FB4FF;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
@@ -61,7 +61,7 @@
   .bar-row{display:flex;align-items:center;gap:14px}
   .bar-row .g{width:30px;color:#fff;font-size:13px;font-weight:700;font-family:var(--mono)}
   .track{flex:1;height:10px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden}
-  .fill{height:100%;background:var(--blue)}
+  .fill{display:block;height:100%;background:var(--blue)}
   .bar-row .n{width:34px;text-align:right;color:rgba(255,255,255,.6);font-size:12.5px;font-family:var(--mono)}
   .panel-foot{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:flex;gap:26px;flex-wrap:wrap}
   .panel-foot b{display:block;color:#fff;font-size:22px;font-weight:700;letter-spacing:-.02em}
@@ -122,7 +122,7 @@
   .plans .card ul.feat{flex:1}
   .plan-name{text-align:center;font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
   .plan-for{text-align:center;color:var(--muted);font-size:14.5px;line-height:1.5;margin:0 0 22px}
-  .price b.custom{font-size:clamp(38px,5.5vw,50px)}
+  .price b.custom{font-size:clamp(25px,3vw,32px);letter-spacing:-.03em;line-height:clamp(46px,7vw,62px);text-align:center}
   .btn.ghost{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
   .btn.ghost:hover{background:var(--blue);color:#fff}
   @media (max-width:860px){.plans{grid-template-columns:1fr}}
@@ -187,14 +187,14 @@
     <div>
       <div class="pill"><span></span><span>Prospect intelligence for legal marketing</span></div>
       <h1>Know Who to Call Before You Dial</h1>
-      <p class="sub">Attorney Scout automatically grades law firm prospects A through F based on their marketing spend and online presence. Stop cold calling blind. Start calling attorneys already investing in growth — delivered to your Google Sheet every morning.</p>
+      <p class="sub">Attorney Scout automatically grades law firm prospects A+ to C based on their marketing signals and online presence. Stop cold calling blind. Start calling attorneys already investing in growth, with every list delivered to your Google Sheet.</p>
       <div class="cta-row">
         <a class="btn" href="https://buy.stripe.com/6oU00jfoS6lKb4W76r5kk00">Start Free Trial</a>
         <a class="ghost" href="#sample">See a Sample List →</a>
       </div>
     </div>
     <div class="panel">
-      <div class="panel-head"><b>This morning's list</b><span class="mono">142 prospects</span></div>
+      <div class="panel-head"><b>Sample list</b><span class="mono">142 prospects</span></div>
       <div class="bars">
         <div class="bar-row"><span class="g">A+</span><span class="track"><span class="fill" style="width:22%"></span></span><span class="n">31</span></div>
         <div class="bar-row"><span class="g">A</span><span class="track"><span class="fill" style="width:34%;background:#4A80FF"></span></span><span class="n">48</span></div>
@@ -203,8 +203,8 @@
         <div class="bar-row"><span class="g">C+</span><span class="track"><span class="fill" style="width:9%;background:rgba(255,255,255,.24)"></span></span><span class="n">14</span></div>
       </div>
       <div class="panel-foot">
-        <div><b>79</b><small>A-grade calls queued</small></div>
-        <div><b>6:00 AM</b><small>Delivered daily</small></div>
+        <div><b>79</b><small>A-grade firms to call first</small></div>
+        <div><b>Google Sheets</b><small>Delivered and sorted by grade</small></div>
       </div>
     </div>
   </div>
@@ -213,7 +213,7 @@
 <section class="sec" id="how">
   <div class="wrap">
     <h2 class="h2">Three Steps to a Better Call List</h2>
-    <p class="lede">Set it up once. It runs every morning without you.</p>
+    <p class="lede">Tell us where you sell. We build the list.</p>
     <div class="steps">
       <div class="step">
         <div class="num">01</div>
@@ -227,8 +227,8 @@
       </div>
       <div class="step">
         <div class="num">03</div>
-        <h3>Get Your Call List Every Morning</h3>
-        <p>A prioritized A through F graded prospect list lands in your Google Sheet every morning. Fresh prospects daily. Call your A grades first.</p>
+        <h3>Get Your Call List</h3>
+        <p>A prioritized prospect list, graded A+ to C, lands in your Google Sheet. Call your A grades first.</p>
       </div>
     </div>
   </div>
@@ -237,27 +237,31 @@
 <section class="sec grades" id="grades">
   <div class="wrap">
     <h2 class="h2">Not All Prospects Are Equal</h2>
-    <p class="lede">Every firm gets a grade before it ever reaches your list.</p>
+    <p class="lede">Firms are graded on their marketing signals and Google profile, so you know where to start.</p>
     <div class="glist">
       <div class="grade">
         <div class="letter">A+</div>
-        <div><b>Solo or Managing Partner actively running Google Ads and a chat widget.</b><span class="d">Highest intent buyer.</span></div>
+        <div><b>Strong Google profile, with Google Ads and a chat widget.</b><span class="d">Highest intent buyer. Ads or chat plus active hiring and fast review growth also earns an A+.</span></div>
       </div>
       <div class="grade g-a">
         <div class="letter">A</div>
-        <div><b>Solo or Managing Partner running Google Ads.</b><span class="d">Already investing in digital marketing.</span></div>
+        <div><b>Google Ads, or a chat widget plus active hiring.</b><span class="d">Already investing in digital marketing.</span></div>
       </div>
       <div class="grade g-bp">
         <div class="letter">B+</div>
-        <div><b>Solo or Managing Partner with a chat widget.</b><span class="d">Converting traffic, needs more leads.</span></div>
+        <div><b>A chat widget, or active hiring plus fast review growth.</b><span class="d">Growing, and working to convert the traffic they have.</span></div>
       </div>
       <div class="grade g-b">
         <div class="letter">B</div>
-        <div><b>Solo or Managing Partner with strong Google presence.</b><span class="d">No detected marketing spend yet.</span></div>
+        <div><b>Strong Google profile with a lighter signal.</b><span class="d">For example, hiring or directory badges, but no ads or chat detected.</span></div>
       </div>
       <div class="grade g-cp">
         <div class="letter">C+</div>
-        <div><b>Standard Google presence.</b><span class="d">Lower priority but worth a call if time allows.</span></div>
+        <div><b>Smaller Google profile with at least one marketing signal.</b><span class="d">Lower priority, but worth a call if time allows.</span></div>
+      </div>
+      <div class="grade g-cp">
+        <div class="letter">C</div>
+        <div><b>No marketing signals detected.</b><span class="d">Lowest priority. Include these firms or leave them off your list.</span></div>
       </div>
     </div>
     <div class="callout">
@@ -269,13 +273,13 @@
 
 <section class="sec" id="sample">
   <div class="wrap">
-    <h2 class="h2">Here's What You Get Every Morning</h2>
+    <h2 class="h2">Here's What You Get</h2>
     <p class="lede">A live Google Sheet, sorted so your best call is row one.</p>
     <div class="sheet">
       <div class="sheet-bar">
         <span class="dots"><i></i><i></i><i></i></span>
-        <b>Attorney Scout — Daily Prospects</b>
-        <time>Aug 17, 2026 · 6:02 AM</time>
+        <b>Attorney Scout — Prospects</b>
+        <time>Aug 17, 2026</time>
       </div>
       <div class="scroll">
         <table>
@@ -326,7 +330,7 @@
               <td class="name">Terrence Okafor</td>
               <td class="firm">Okafor Immigration Law</td>
               <td class="mono">2</td>
-              <td>None detected</td>
+              <td class="sig">Hiring Active</td>
               <td class="mono">4.7</td><td class="mono">128</td>
               <td class="mono">(713) 509-6612</td><td>Houston, TX</td>
             </tr>
@@ -334,14 +338,14 @@
         </table>
       </div>
     </div>
-    <p class="note">Sample data. Your sheet updates in place every morning.</p>
+    <p class="note">Sample data. Your results are delivered to your own Google Sheet.</p>
   </div>
 </section>
 
 <section class="sec pricing" id="pricing">
   <div class="wrap">
     <h2 class="h2">Simple Pricing</h2>
-    <p class="lede">A monthly plan for individual reps. Project pricing for county and statewide coverage.</p>
+    <p class="lede">A monthly plan for individual reps. Custom pricing for teams, county and statewide coverage.</p>
     <div class="plans">
       <div class="card">
         <div class="plan-name">Standard</div>
@@ -352,8 +356,7 @@
         <div class="inc">Included</div>
         <ul class="feat">
           <li><i></i><span>City and metro area searches</span></li>
-          <li><i></i><span>Daily graded prospect lists delivered every morning</span></li>
-          <li><i></i><span>100 to 150 new prospects per week</span></li>
+          <li><i></i><span>Prospect lists graded A+ to C, best calls first</span></li>
           <li><i></i><span>Any practice area</span></li>
           <li><i></i><span>Google Sheets delivery</span></li>
           <li><i></i><span>Marketing signal detection — Google Ads, chat widgets, directory profiles</span></li>
@@ -363,10 +366,10 @@
         <p class="fine">First charge after 14 day free trial. Cancel anytime.</p>
       </div>
       <div class="card">
-        <div class="plan-name">County &amp; Statewide</div>
-        <p class="plan-for">For teams selling exclusive territories or running statewide campaigns</p>
-        <div class="price"><b class="custom">Per project</b></div>
-        <p class="trial">Billed monthly. Volume pricing available.</p>
+        <div class="plan-name">Custom</div>
+        <p class="plan-for">For teams, county territories and statewide campaigns</p>
+        <div class="price"><b class="custom">Custom pricing available</b></div>
+        <p class="trial">Based on your territories and volume.</p>
         <div class="rule"></div>
         <div class="inc">Everything in Standard, plus</div>
         <ul class="feat">
@@ -374,13 +377,13 @@
           <li><i></i><span>Statewide searches across a state's major cities</span></li>
           <li><i></i><span>One running sheet per county or state, sorted by grade</span></li>
           <li><i></i><span>Firms outside the territory filtered out</span></li>
-          <li><i></i><span>Built for many projects a month across your team</span></li>
+          <li><i></i><span>Built for higher volume across your team</span></li>
         </ul>
-        <a class="btn block ghost" href="mailto:coledemaree@attorneyscout.io?subject=County%20%26%20Statewide%20pricing">Contact Sales</a>
+        <a class="btn block ghost" href="mailto:coledemaree@attorneyscout.io?subject=Custom%20pricing">Contact Sales</a>
         <p class="fine">Tell us your territories and monthly volume and we'll send a quote.</p>
       </div>
     </div>
-    <div class="quote"><p>Most legal marketing reps prospect the same 20 attorneys all week. Attorney Scout delivers a fresh prioritized list every morning so your pipeline never runs dry.</p></div>
+    <div class="quote"><p>Most legal marketing reps prospect the same 20 attorneys all week. Attorney Scout gives you a prioritized list of firms in your markets, so you always know who to call next.</p></div>
   </div>
 </section>
 
