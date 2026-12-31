@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Pricing Works | Attorney Scout</title>
+<meta name="description" content="How Attorney Scout plans and credits work: what a market is, how many credits each one uses, and what Standard, Pro and Custom include.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%2210%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2215%22 fill=%22none%22 stroke=%22%230B1C3D%22 stroke-width=%223%22/%3E%3Cpath d=%22M24 2v7M24 39v7M2 24h7M39 24h7%22 stroke=%22%230B1C3D%22 stroke-width=%223%22/%3E%3Cpath d=%22M24 17v14M17 24h14%22 stroke=%22%231F6BFF%22 stroke-width=%223.5%22/%3E%3Ccircle cx=%2238.5%22 cy=%229.5%22 r=%224.5%22 fill=%22%231F6BFF%22/%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#0A1628; --navy-deep:#060F1C; --blue:#2E6BFF; --blue-dark:#1B4FD6;
+    --ink:#0A1628; --muted:#55647A; --muted-2:#7787A0; --line:#E4E9F2; --wash:#F5F8FD;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font-family:"Helvetica Neue",Helvetica,"Segoe UI",system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{color:var(--blue-dark)}
+  h1,h2{margin:0;letter-spacing:-0.03em;font-weight:700}
+
+  /* header (matches homepage) */
+  header{position:sticky;top:0;z-index:20;background:rgba(6,15,28,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 24px;max-width:1180px;margin:0 auto}
+  .brand{display:flex;align-items:center;line-height:0}
+  .brand svg{display:block;width:160px;height:40px}
+  nav.links{display:flex;gap:28px}
+  nav.links a{color:rgba(255,255,255,.66);font-size:14px;font-weight:500}
+  nav.links a:hover{color:#fff}
+  .btn{display:inline-block;background:var(--blue);color:#fff;font-weight:600;border-radius:8px;padding:11px 18px;font-size:14px;transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+  .btn:hover{background:var(--blue-dark);color:#fff;transform:translateY(-1px);box-shadow:0 8px 22px rgba(46,107,255,.35)}
+
+  /* page hero band */
+  .hero{background:var(--navy-deep);background-image:radial-gradient(900px 420px at 78% -8%,rgba(46,107,255,.22),transparent 70%);border-bottom:1px solid rgba(255,255,255,.07)}
+  .hero .inner{max-width:800px;margin:0 auto;padding:clamp(48px,7vw,84px) 24px clamp(40px,6vw,64px)}
+  .pill{display:inline-flex;align-items:center;gap:9px;padding:6px 13px 6px 10px;border:1px solid rgba(46,107,255,.4);background:rgba(46,107,255,.1);border-radius:999px;margin-bottom:22px}
+  .pill span:first-child{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+  .pill span:last-child{color:#8FB4FF;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  h1{color:#fff;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.035em;margin-bottom:14px}
+  .updated{color:rgba(255,255,255,.6);font-size:15px;margin:0}
+
+  /* terms body */
+  main{max-width:800px;margin:0 auto;padding:clamp(40px,6vw,64px) 24px clamp(64px,8vw,104px)}
+  main p{margin:0 0 16px;color:var(--muted);font-size:16px;line-height:1.7}
+  main > p:first-child{color:var(--ink);font-size:17px}
+  main h2{font-size:21px;letter-spacing:-.02em;margin:40px 0 12px;padding-top:28px;border-top:1px solid var(--line);color:var(--ink)}
+
+  /* footer (matches homepage) */
+  footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.08)}
+  .foot{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:44px 24px;max-width:1180px;margin:0 auto}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-size:17px;font-weight:700;letter-spacing:-.02em}
+  .mark{width:20px;height:20px;border-radius:6px;background:var(--blue)}
+  .foot a{color:rgba(255,255,255,.68);font-size:15px}
+  .foot a:hover{color:#fff}
+  .foot .copy{color:rgba(255,255,255,.42);font-size:13.5px}
+
+  @media (max-width:760px){
+    nav.links{display:none}
+    .bar{padding:14px 20px}
+  }
+
+  main{max-width:960px}
+  main h2{font-size:clamp(24px,3vw,30px);margin:0 0 12px;padding-top:0;border-top:0}
+  main section{margin-bottom:clamp(48px,7vw,72px)}
+  main section:last-child{margin-bottom:0}
+  main > p:first-child{font-size:inherit}
+  .hero .inner{max-width:960px}
+  .sub{color:rgba(255,255,255,.72);font-size:clamp(16px,1.5vw,19px);line-height:1.6;max-width:600px;margin:0}
+  .tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:20px 0 14px}
+  table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:560px}
+  th{background:var(--navy);color:#fff;text-align:left;font-size:14px;font-weight:600;padding:14px 18px}
+  td{padding:14px 18px;border-top:1px solid var(--line);color:var(--muted);line-height:1.5;vertical-align:top}
+  td:first-child{color:var(--ink);font-weight:600}
+  td b{color:var(--ink)}
+  @media (max-width:640px){table.c2,table.c3{min-width:0}th,td{padding:12px 12px;font-size:14px}}
+  main p.small{font-size:14.5px;color:var(--muted-2)}
+  .eq{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:20px 0;color:var(--ink);font-size:17px;line-height:1.6}
+  .faq h3{font-size:18px;letter-spacing:-.01em;margin:0 0 6px;color:var(--ink)}
+  .faq div{padding:22px 0;border-top:1px solid var(--line)}
+  .faq div p{margin:0}
+  .end{background:var(--navy);border-radius:16px;padding:clamp(28px,5vw,44px)}
+  .end h2{color:#fff}.end p{color:rgba(255,255,255,.72);margin-bottom:24px}
+  .row{display:flex;flex-wrap:wrap;gap:14px}
+  .alt{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="/" aria-label="Attorney Scout">
+      <svg viewBox="0 0 320 80" width="160" height="40" role="img" aria-label="Attorney Scout">
+        <rect width="320" height="80" fill="#FFFFFF"></rect>
+        <g transform="translate(24 16)">
+          <circle cx="24" cy="24" r="15" fill="none" stroke="#0B1C3D" stroke-width="3"></circle>
+          <path d="M24 2v7M24 39v7M2 24h7M39 24h7" stroke="#0B1C3D" stroke-width="3" stroke-linecap="butt"></path>
+          <path d="M24 17v14M17 24h14" stroke="#1F6BFF" stroke-width="3.5" stroke-linecap="butt"></path>
+          <circle cx="38.5" cy="9.5" r="4.5" fill="#1F6BFF"></circle>
+        </g>
+        <text x="88" y="50" font-family="Outfit, Poppins, 'Helvetica Neue', Arial, sans-serif" font-size="27" letter-spacing="-0.32"><tspan font-weight="300" fill="#0B1C3D">Attorney</tspan><tspan font-weight="700" fill="#0B1C3D"> Scout</tspan></text>
+      </svg>
+    </a>
+    <nav class="links">
+      <a href="/#how">How it works</a>
+      <a href="/#grades">Grading</a>
+      <a href="/#sample">Sample</a>
+      <a href="/#pricing">Pricing</a>
+    </nav>
+    <a class="btn" href="https://buy.stripe.com/6oU00jfoS6lKb4W76r5kk00">Start Free Trial</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="inner">
+    <div class="pill"><span></span><span>Pricing</span></div>
+    <h1>How Pricing Works</h1>
+    <p class="sub">Pick a plan, use your monthly credits on the markets you want, and get a graded list of firms for each one.</p>
+  </div>
+</section>
+
+<main>
+<section>
+<h2>Compare the plans</h2>
+<div class="tw"><table class="c4">
+<thead><tr><th></th><th>Standard</th><th>Pro</th><th>Custom</th></tr></thead>
+<tbody>
+<tr><td>Price</td><td><b>$99</b> per month</td><td><b>$299</b> per month</td><td>Custom pricing available</td></tr>
+<tr><td>Best for</td><td>One rep</td><td>A small team, or a rep covering more markets</td><td>Larger teams and statewide campaigns</td></tr>
+<tr><td>Credits each month</td><td>5</td><td>15</td><td>Built around your volume</td></tr>
+<tr><td>Seats</td><td>1</td><td>Up to 3</td><td>4 or more, set in your quote</td></tr>
+<tr><td>Searches</td><td>City, metro, county</td><td>City, metro, county</td><td>City, metro, county, statewide</td></tr>
+<tr><td>Extra credits</td><td>$20 each</td><td>$20 each</td><td>Set in your quote</td></tr>
+<tr><td>Free trial</td><td>14 days, 2 credits</td><td>Not included</td><td>Not included</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2>What counts as a market</h2>
+<p>A market is one place plus one practice area. The place can be a city, a metro area or a county.</p>
+<div class="eq"><b>Tulsa, OK + personal injury</b> is one market.<br><b>Tulsa, OK + family law</b> is a second market.</div>
+</section>
+
+<section>
+<h2>How many credits a market uses</h2>
+<p>Bigger markets have more firms to find, check and grade, so they use more credits.</p>
+<div class="tw"><table class="c3">
+<thead><tr><th>Population</th><th>Credits</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>Under 250,000</td><td><b>1</b></td><td>Jackson County, OR; Kankakee County, IL</td></tr>
+<tr><td>250,000 to 1 million</td><td><b>2</b></td><td>Tulsa, OK; Kane County, IL</td></tr>
+<tr><td>Over 1 million, up to 7 million</td><td><b>4</b></td><td>Miami metro; Orange County, CA</td></tr>
+<tr><td>Over 7 million</td><td>Custom</td><td>Los Angeles County, CA</td></tr>
+<tr><td>Statewide</td><td>Custom</td><td>Any state</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2>What a month can look like</h2>
+<div class="tw"><table class="c2">
+<thead><tr><th>Plan</th><th>Ways to use your credits</th></tr></thead>
+<tbody>
+<tr><td>Standard<br>5 credits</td><td><b>5 small markets</b>, or<br><b>2 mid-size markets and 1 small</b>, or<br><b>1 large metro and 1 small market</b></td></tr>
+<tr><td>Pro<br>15 credits</td><td><b>15 small markets</b>, or<br><b>7 mid-size markets and 1 small</b>, or<br><b>3 large metros, 1 mid-size market and 1 small</b></td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2>How many firms to expect</h2>
+<p>It depends on the market. These are real personal injury searches we ran in December 2026.</p>
+<div class="tw"><table class="c3">
+<thead><tr><th>Market</th><th>Credits</th><th>Firms found</th></tr></thead>
+<tbody>
+<tr><td>Jackson County, OR</td><td>1</td><td>16</td></tr>
+<tr><td>Tulsa, OK</td><td>2</td><td>142</td></tr>
+<tr><td>Miami metro</td><td>4</td><td>297</td></tr>
+<tr><td>Orange County, CA</td><td>4</td><td>457</td></tr>
+</tbody></table></div>
+
+<p class="small">Counts are from before our final check, which removes firms that aren't a fit and marks any to verify before calling. In Tulsa, that check took the list from 142 firms to 123. Your numbers will vary by market and practice area, and we don't guarantee a minimum. Small counties often have only 10 to 20 firms, so ask us first if you're not sure a market is worth a credit.</p>
+</section>
+
+<section class="faq">
+<h2>Common questions</h2>
+<div><h3>Does a rerun use credits?</h3><p>Not for the first 30 days. You can rerun the same market free in that time. After 30 days, a rerun uses credits again.</p></div>
+<div><h3>Do unused credits roll over?</h3><p>No. Credits reset at the start of each billing month.</p></div>
+<div><h3>What if I need more credits?</h3><p>Extra credits are $20 each on Standard and Pro. We'll always ask before charging you for one. If you need about 10 extra every month, Pro costs the same and adds two more seats.</p></div>
+<div><h3>What does the free trial include?</h3><p>Standard comes with a 14 day free trial and 2 credits. That covers two small markets or one mid-size market. You won't be charged if you cancel before the trial ends.</p></div>
+<div><h3>Does a second practice area count separately?</h3><p>Yes. Personal injury in Tulsa and family law in Tulsa are two markets, because each one is its own search.</p></div>
+<div><h3>How do you measure a market's size?</h3><p>We use the latest U.S. Census population. A city search uses the city itself, a metro search uses the whole metro area, and a county search uses the county.</p></div>
+<div><h3>Do firms outside my market cost extra?</h3><p>No. When nearby or out-of-area firms may serve your market, we include them at no extra cost and label them so you can tell them apart.</p></div>
+<div><h3>What is a seat?</h3><p>One person who uses your Google Sheet. Standard includes one, Pro includes up to three, and Custom plans can include four or more.</p></div>
+<div><h3>Can I cancel anytime?</h3><p>Yes. Standard and Pro are month to month. If you cancel, you keep access through the end of the month you've paid for.</p></div>
+</section>
+
+<section class="end">
+<h2>Not sure which plan fits?</h2>
+<p>Send us the markets you sell into and we'll tell you how many credits they'd use.</p>
+<div class="row"><a class="btn" href="https://buy.stripe.com/6oU00jfoS6lKb4W76r5kk00">Start Your Free Trial</a><a class="btn alt" href="mailto:coledemaree@attorneyscout.io?subject=Which%20plan%20fits">Ask Us</a></div>
+</section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div class="logo"><span class="mark"></span>Attorney Scout</div>
+    <a href="mailto:coledemaree@attorneyscout.io">coledemaree@attorneyscout.io</a>
+    <a href="/pricing.html">How Pricing Works</a>
+    <a href="/terms.html">Terms of Service</a>
+    <span class="copy">2026 Attorney Scout. All rights reserved.</span>
+  </div>
+</footer>
+</body>
+</html>

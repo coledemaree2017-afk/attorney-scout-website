@@ -116,19 +116,24 @@
 
   /* pricing */
   .pricing{background:var(--navy-deep);background-image:radial-gradient(800px 400px at 50% 0%,rgba(46,107,255,.18),transparent 68%)}
-  .pricing .wrap{max-width:1040px}
-  .plans{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+  .pricing .wrap{max-width:1180px}
+  .how-link{text-align:center;margin-top:28px}
+  .how-link a{color:#8FB4FF;font-size:16px;font-weight:600}
+  .how-link a:hover{color:#fff}
+  .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
   .plans .card{display:flex;flex-direction:column}
   .plans .card ul.feat{flex:1}
   .plan-name{text-align:center;font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
   .plan-for{text-align:center;color:var(--muted);font-size:14.5px;line-height:1.5;margin:0 0 22px}
-  .price b.custom{font-size:clamp(25px,3vw,32px);letter-spacing:-.03em;line-height:clamp(46px,7vw,62px);text-align:center}
+  .price b.custom{font-size:clamp(22px,2.1vw,26px);letter-spacing:-.03em;line-height:1.2;text-align:center;min-height:62px;display:flex;align-items:center}
+  .plans .plan-for{min-height:44px}
+  .plans ul.feat{align-content:start}
   .btn.ghost{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
   .btn.ghost:hover{background:var(--blue);color:#fff}
-  @media (max-width:860px){.plans{grid-template-columns:1fr}}
+  @media (max-width:980px){.plans{grid-template-columns:minmax(0,560px);justify-content:center}}
   .pricing .h2,.pricing .lede{text-align:center;color:#fff;max-width:none;margin-left:auto;margin-right:auto}
   .pricing .lede{color:rgba(255,255,255,.66);margin-bottom:clamp(34px,5vw,50px)}
-  .card{background:#fff;border-radius:18px;padding:clamp(30px,5vw,44px);box-shadow:0 34px 80px rgba(0,0,0,.4)}
+  .card{background:#fff;border-radius:18px;padding:clamp(28px,3vw,36px);box-shadow:0 34px 80px rgba(0,0,0,.4)}
   .price{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin-bottom:6px}
   .price b{font-size:clamp(46px,7vw,62px);font-weight:700;letter-spacing:-.04em;line-height:1}
   .price span{color:var(--muted);font-size:17px;padding-bottom:8px}
@@ -218,7 +223,7 @@
       <div class="step">
         <div class="num">01</div>
         <h3>Enter Your Markets</h3>
-        <p>You tell Attorney Scout which cities and practice areas to search. Takes 30 seconds.</p>
+        <p>You tell Attorney Scout which cities, metros or counties and practice areas to search. Takes 30 seconds.</p>
       </div>
       <div class="step">
         <div class="num">02</div>
@@ -345,44 +350,60 @@
 <section class="sec pricing" id="pricing">
   <div class="wrap">
     <h2 class="h2">Simple Pricing</h2>
-    <p class="lede">A monthly plan for individual reps. Custom pricing for teams, county and statewide coverage.</p>
+    <p class="lede">Every plan runs on credits. Bigger markets use more of them.</p>
     <div class="plans">
       <div class="card">
         <div class="plan-name">Standard</div>
-        <p class="plan-for">For reps prospecting cities and metro areas</p>
+        <p class="plan-for">For individual reps</p>
         <div class="price"><b>$99</b><span>per month</span></div>
-        <p class="trial">Two week free trial. No contracts.</p>
+        <p class="trial">5 credits a month. 1 seat.</p>
         <div class="rule"></div>
         <div class="inc">Included</div>
         <ul class="feat">
-          <li><i></i><span>City and metro area searches</span></li>
-          <li><i></i><span>Prospect lists graded A+ to C, best calls first</span></li>
+          <li><i></i><span>City, metro and county searches</span></li>
           <li><i></i><span>Any practice area</span></li>
-          <li><i></i><span>Google Sheets delivery</span></li>
-          <li><i></i><span>Marketing signal detection — Google Ads, chat widgets, directory profiles</span></li>
-          <li><i></i><span>No contracts, cancel anytime</span></li>
+          <li><i></i><span>Lists graded A+ to C in Google Sheets, best calls first</span></li>
+          <li><i></i><span>Marketing signals: Google Ads, chat widgets, hiring and directory profiles</span></li>
+          <li><i></i><span>Local firms, plus nearby and out-of-area firms that may serve your market, each labeled</span></li>
+          <li><i></i><span>Extra credits for $20 each</span></li>
         </ul>
         <a class="btn block" href="https://buy.stripe.com/6oU00jfoS6lKb4W76r5kk00">Start Your Free Trial</a>
-        <p class="fine">First charge after 14 day free trial. Cancel anytime.</p>
+        <p class="fine">14 day free trial with 2 credits. No contracts, cancel anytime.</p>
       </div>
       <div class="card">
-        <div class="plan-name">Custom</div>
-        <p class="plan-for">For teams, county territories and statewide campaigns</p>
-        <div class="price"><b class="custom">Custom pricing available</b></div>
-        <p class="trial">Based on your territories and volume.</p>
+        <div class="plan-name">Pro</div>
+        <p class="plan-for">For small teams and reps covering more markets</p>
+        <div class="price"><b>$299</b><span>per month</span></div>
+        <p class="trial">15 credits a month. Up to 3 seats.</p>
         <div class="rule"></div>
         <div class="inc">Everything in Standard, plus</div>
         <ul class="feat">
-          <li><i></i><span>County searches that cover every town in the county</span></li>
+          <li><i></i><span>Three times the credits</span></li>
+          <li><i></i><span>Up to 3 people on one plan</span></li>
+          <li><i></i><span>Room for several large metros or a dozen smaller markets each month</span></li>
+          <li><i></i><span>Extra credits for $20 each</span></li>
+        </ul>
+        <a class="btn block" href="mailto:coledemaree@attorneyscout.io?subject=Pro%20plan">Get Pro</a>
+        <p class="fine">Email us and we'll set you up. No contracts, cancel anytime.</p>
+      </div>
+      <div class="card">
+        <div class="plan-name">Custom</div>
+        <p class="plan-for">For larger teams and statewide campaigns</p>
+        <div class="price"><b class="custom">Custom pricing available</b></div>
+        <p class="trial">Based on your markets and volume.</p>
+        <div class="rule"></div>
+        <div class="inc">Everything in Pro, plus</div>
+        <ul class="feat">
           <li><i></i><span>Statewide searches across a state's major cities</span></li>
-          <li><i></i><span>One running sheet per county or state, sorted by grade</span></li>
-          <li><i></i><span>Local firms, plus nearby and out-of-area firms that may serve your territory, each labeled</span></li>
-          <li><i></i><span>Built for higher volume across your team</span></li>
+          <li><i></i><span>The largest markets, over 7 million people</span></li>
+          <li><i></i><span>Room for 4 or more seats</span></li>
+          <li><i></i><span>A monthly volume built around your team</span></li>
         </ul>
         <a class="btn block ghost" href="mailto:coledemaree@attorneyscout.io?subject=Custom%20pricing">Contact Sales</a>
-        <p class="fine">Tell us your territories and monthly volume and we'll send a quote.</p>
+        <p class="fine">Tell us your markets and monthly volume and we'll send a quote.</p>
       </div>
     </div>
+    <p class="how-link"><a href="/pricing.html">See how credits and pricing work &rarr;</a></p>
     <div class="quote"><p>Most legal marketing reps prospect the same 20 attorneys all week. Attorney Scout gives you a prioritized list of firms in your markets, so you always know who to call next.</p></div>
   </div>
 </section>
@@ -391,7 +412,8 @@
   <div class="foot">
     <div class="logo"><span class="mark" style="width:20px;height:20px"></span>Attorney Scout</div>
     <a href="mailto:coledemaree@attorneyscout.io">coledemaree@attorneyscout.io</a>
-       <a href="/terms.html">Terms of Service</a>
+    <a href="/pricing.html">How Pricing Works</a>
+    <a href="/terms.html">Terms of Service</a>
     <span class="copy">2026 Attorney Scout. All rights reserved.</span>
   </div>
 </footer>
